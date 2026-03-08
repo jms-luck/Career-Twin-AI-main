@@ -1,0 +1,1 @@
+Built React UI and FastAPI backend. Deployed on Azure with Docker and CI/CD. Worked on ML models with Python and SQL.

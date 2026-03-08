@@ -1,0 +1,369 @@
+Step 1 — Create the Project
+
+Prompt
+
+Create a new Python project for a RAG-based tutoring agent.
+
+Execute
+
+mkdir rag-tutor-agent
+cd rag-tutor-agent
+
+Create project folders.
+
+mkdir app
+mkdir uploads
+
+Expected structure:
+
+rag-tutor-agent
+│
+├── app
+├── uploads
+├── requirements.txt
+└── .env
+Step 2 -Activate Python Virtual Environment
+
+Prompt
+
+activate a virtual environment to isolate project dependencies.
+
+
+Activate it.
+
+Windows
+
+conda activate aws
+
+
+Step 3 — Install Required Libraries
+
+Prompt
+
+Install all libraries required for FastAPI, Weaviate Cloud, RAG pipeline, and document processing.
+
+Execute
+
+pip install fastapi uvicorn
+pip install weaviate-client
+pip install langchain
+pip install langchain-community
+pip install langchain-openai
+pip install pypdf
+pip install python-multipart
+pip install python-dotenv
+
+Save dependencies.
+
+pip freeze > requirements.txt
+Step 4 — Create Application Files
+
+Prompt
+
+Create all backend modules required for the tutoring system.
+
+Execute
+
+cd app
+
+Create files.
+
+touch main.py
+touch weaviate_client.py
+touch document_loader.py
+touch chunking.py
+touch embeddings.py
+touch vector_store.py
+touch rag_pipeline.py
+
+Project structure becomes:
+
+app
+│
+├── main.py
+├── weaviate_client.py
+├── document_loader.py
+├── chunking.py
+├── embeddings.py
+├── vector_store.py
+└── rag_pipeline.py
+Step 5 — Create Weaviate Cloud Instance
+
+Prompt
+
+Create a cloud vector database instance.
+
+Execute
+
+Go to
+
+https://console.weaviate.cloud
+
+Create account
+
+Create Sandbox cluster
+
+Copy:
+
+Cluster URL
+API Key
+
+Example:
+
+https://abc123.weaviate.network
+Step 6 — Configure Environment Variables
+
+Prompt
+
+Store API keys and service endpoints securely.
+
+Execute
+
+Create .env.
+
+AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
+AZURE_OPENAI_KEY=your_key
+AZURE_DEPLOYMENT=gpt-4o
+AZURE_EMBEDDING_DEPLOYMENT=text-embedding-3-large
+
+WEAVIATE_URL=https://your-cluster.weaviate.network
+WEAVIATE_API_KEY=your_api_key
+Step 7 — Connect to Weaviate Cloud
+
+Prompt
+
+Implement a function that connects to the Weaviate vector database.
+
+Add to weaviate_client.py
+
+import weaviate
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+def get_weaviate_client():
+
+    client = weaviate.Client(
+        url=os.getenv("WEAVIATE_URL"),
+        auth_client_secret=weaviate.AuthApiKey(
+            os.getenv("WEAVIATE_API_KEY")
+        )
+    )
+
+    return client
+Step 8 — Implement Document Loader
+
+Prompt
+
+Load PDF documents and extract text content.
+
+Add to document_loader.py
+
+from langchain_community.document_loaders import PyPDFLoader
+
+def load_document(path):
+
+    loader = PyPDFLoader(path)
+
+    documents = loader.load()
+
+    return documents
+Step 9 — Implement Document Chunking
+
+Prompt
+
+Split documents into smaller text segments for better retrieval.
+
+Add to chunking.py
+
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+
+def chunk_documents(docs):
+
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=800,
+        chunk_overlap=200
+    )
+
+    chunks = splitter.split_documents(docs)
+
+    return chunks
+Step 10 — Generate Embeddings
+
+Prompt
+
+Convert text chunks into vector embeddings using Azure OpenAI.
+
+Add to embeddings.py
+
+from langchain_openai import AzureOpenAIEmbeddings
+import os
+
+def get_embedding_model():
+
+    embeddings = AzureOpenAIEmbeddings(
+        azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
+        api_key=os.getenv("AZURE_OPENAI_KEY"),
+        deployment=os.getenv("AZURE_EMBEDDING_DEPLOYMENT")
+    )
+
+    return embeddings
+Step 11 — Store Chunks in Weaviate
+
+Prompt
+
+Store vector embeddings and document content inside Weaviate.
+
+Add to vector_store.py
+
+def store_chunks(client, chunks, embedding_model):
+
+    for chunk in chunks:
+
+        vector = embedding_model.embed_query(
+            chunk.page_content
+        )
+
+        client.data_object.create(
+            data_object={
+                "content": chunk.page_content
+            },
+            class_name="DocumentChunk",
+            vector=vector
+        )
+Step 12 — Retrieve Relevant Chunks
+
+Prompt
+
+Perform vector similarity search in Weaviate.
+
+Add to vector_store.py
+
+def search_chunks(client, embedding_model, query):
+
+    vector = embedding_model.embed_query(query)
+
+    result = (
+        client.query
+        .get("DocumentChunk", ["content"])
+        .with_near_vector({"vector": vector})
+        .with_limit(4)
+        .do()
+    )
+
+    return result
+Step 13 — Create the RAG Pipeline
+
+Prompt
+
+Combine retrieved context with the LLM to generate tutoring responses.
+
+Add to rag_pipeline.py
+
+from langchain_openai import AzureChatOpenAI
+
+def generate_answer(context, question):
+
+    prompt = f"""
+You are an AI tutor.
+
+Use the following context to answer the question clearly.
+
+Context:
+{context}
+
+Question:
+{question}
+
+Explain step-by-step with examples.
+"""
+
+    llm = AzureChatOpenAI(
+        azure_deployment="gpt-4o"
+    )
+
+    response = llm.invoke(prompt)
+
+    return response.content
+Step 14 — Create FastAPI Upload API
+
+Prompt
+
+Implement an endpoint that allows users to upload documents.
+
+Add to main.py
+
+from fastapi import FastAPI, UploadFile
+import shutil
+
+app = FastAPI()
+
+@app.post("/upload")
+
+async def upload(file: UploadFile):
+
+    file_location = f"uploads/{file.filename}"
+
+    with open(file_location, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    return {"message": "File uploaded successfully"}
+Step 15 — Create Chat Endpoint
+
+Prompt
+
+Implement a chat endpoint where students ask questions.
+
+Add to main.py
+
+from pydantic import BaseModel
+
+class Question(BaseModel):
+    question: str
+
+@app.post("/chat")
+
+async def chat(data: Question):
+
+    question = data.question
+
+    answer = rag_pipeline(question)
+
+    return {"response": answer}
+Step 16 — Run the FastAPI Server
+
+Prompt
+
+Start the tutoring agent backend server.
+
+Execute
+
+uvicorn app.main:app --reload
+
+Open API documentation.
+
+http://127.0.0.1:8000/docs
+Step 17 — System Workflow
+
+Final flow of the tutoring system:
+
+User uploads document
+        ↓
+FastAPI receives file
+        ↓
+Text extracted from document
+        ↓
+Document split into chunks
+        ↓
+Embeddings generated
+        ↓
+Vectors stored in Weaviate Cloud
+        ↓
+User asks question
+        ↓
+Relevant chunks retrieved
+        ↓
+Context sent to GPT-4o
+        ↓
+AI Tutor generates explanation

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Tutor Agent</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; background: #fafafa; color: #111; }
+    h1 { margin-bottom: 4px; }
+    .subtitle { margin: 0 0 16px 0; color: #555; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #fff; }
+    button, input { width: 100%; padding: 10px; margin-top: 8px; box-sizing: border-box; }
+    button { cursor: pointer; border: 1px solid #bbb; border-radius: 8px; background: #f7f7f7; }
+    button:hover { background: #efefef; }
+    .response { white-space: pre-wrap; margin-top: 12px; background: #f7f7f7; padding: 12px; border-radius: 8px; border: 1px solid #ececec; }
+  </style>
+</head>
+<body>
+  <h1>Personal Tutor Agent</h1>
+  <p class="subtitle">LangChain + LangGraph powered tutoring with automatic lecture audio</p>
+
+  <div class="card">
+    <h3>1) Upload Document</h3>
+    <input id="fileInput" type="file" accept="application/pdf" />
+    <button id="uploadBtn" type="button">Upload & Start Lecture</button>
+    <div id="uploadStatus" class="response"></div>
+  </div>
+
+  <div class="card">
+    <h3>2) Lecture</h3>
+    <button id="startLectureBtn" type="button">Start Lecture</button>
+    <button id="nextTopicBtn" type="button">Next Lecture</button>
+    <div id="lectureOutput" class="response"></div>
+  </div>
+
+  <script>
+    let currentAudio = null;
+    let currentAudioUrl = null;
+
+    function stopCurrentAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if (currentAudioUrl) {
+        URL.revokeObjectURL(currentAudioUrl);
+        currentAudioUrl = null;
+      }
+    }
+
+    async function playTextAudio(text) {
+      if (!text || !text.trim()) {
+        console.log('[TTS] Skipped: empty text');
+        return;
+      }
+
+      console.log('[TTS] Request started', { textLength: text.length });
+      stopCurrentAudio();
+
+      const res = await fetch('/text-to-speech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+
+      if (!res.ok) {
+        const contentType = res.headers.get('content-type') || '';
+        const data = contentType.includes('application/json') ? await res.json() : { message: await res.text() };
+        console.error('[TTS] Request failed', { status: res.status, data });
+        throw new Error(data.error || data.message || 'Text-to-speech failed');
+      }
+
+      const audioBlob = await res.blob();
+      console.log('[TTS] Audio received', { size: audioBlob.size, type: audioBlob.type });
+      currentAudioUrl = URL.createObjectURL(audioBlob);
+      currentAudio = new Audio(currentAudioUrl);
+      await currentAudio.play();
+      console.log('[TTS] Playback started');
+    }
+
+    async function startLecture() {
+      const output = document.getElementById('lectureOutput');
+      output.textContent = 'Starting first lecture...';
+      console.log('[Lesson Start] Request started');
+
+      try {
+        const res = await fetch('/lesson/start', { method: 'POST' });
+        const data = await res.json();
+        console.log('[Lesson Start] Response received', { status: res.status, data });
+
+        if (!res.ok) {
+          output.textContent = 'Start failed: ' + (data.error || data.message || 'Unknown error');
+          console.error('[Lesson Start] Failed', data);
+          return;
+        }
+
+        output.textContent = `[${data.current_topic}]\n\n${data.lesson || ''}`;
+        try {
+          await playTextAudio(`${data.current_topic}. ${data.lesson || ''}`);
+        } catch (ttsError) {
+          output.textContent += `\n\n(Audio failed: ${ttsError})`;
+          console.error('[Lesson Start] TTS failed', ttsError);
+        }
+      } catch (err) {
+        output.textContent = 'Start failed: ' + err;
+        console.error('[Lesson Start] Exception', err);
+      }
+    }
+
+    async function nextTopicLesson() {
+      const output = document.getElementById('lectureOutput');
+      output.textContent = 'Loading next lecture...';
+      console.log('[Lesson Next] Request started');
+
+      try {
+        const res = await fetch('/lesson/next', { method: 'POST' });
+        const data = await res.json();
+        console.log('[Lesson Next] Response received', { status: res.status, data });
+
+        if (!res.ok) {
+          output.textContent = 'Next lecture failed: ' + (data.error || data.message || 'Unknown error');
+          console.error('[Lesson Next] Failed', data);
+          return;
+        }
+
+        output.textContent = `[${data.current_topic}]\n\n${data.lesson || ''}`;
+        try {
+          await playTextAudio(`${data.current_topic}. ${data.lesson || ''}`);
+        } catch (ttsError) {
+          output.textContent += `\n\n(Audio failed: ${ttsError})`;
+          console.error('[Lesson Next] TTS failed', ttsError);
+        }
+      } catch (err) {
+        output.textContent = 'Next lecture failed: ' + err;
+        console.error('[Lesson Next] Exception', err);
+      }
+    }
+
+    async function uploadFile() {
+      const fileInput = document.getElementById('fileInput');
+      const status = document.getElementById('uploadStatus');
+      const output = document.getElementById('lectureOutput');
+
+      console.log('[Upload] Button clicked');
+      if (!fileInput.files.length) {
+        status.textContent = 'Please choose a PDF file first.';
+        console.warn('[Upload] No file selected');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      console.log('[Upload] Request started', { fileName: fileInput.files[0].name, size: fileInput.files[0].size });
+      status.textContent = 'Uploading, indexing, and starting your first lecture...';
+
+      try {
+        const res = await fetch('/upload', { method: 'POST', body: formData });
+        const contentType = res.headers.get('content-type') || '';
+        const data = contentType.includes('application/json') ? await res.json() : { message: await res.text() };
+        console.log('[Upload] Response received', { status: res.status, data });
+
+        if (!res.ok) {
+          status.textContent = 'Upload failed: ' + (data.error || data.message || 'Unknown error');
+          console.error('[Upload] Failed', data);
+          return;
+        }
+
+        if (data.indexed === false) {
+          status.textContent = (data.message || 'Upload completed with warnings.') + ' | ' + (data.error || 'Indexing failed.');
+          console.warn('[Upload] Indexed false', data);
+          return;
+        }
+
+        status.textContent = (data.message || 'Upload completed.') + ` Topics prepared: ${data.total_topics || 0}. Starting lecture now...`;
+        output.textContent = 'Starting first lecture automatically...';
+        console.log('[Upload] Completed successfully', { totalTopics: data.total_topics || 0, ocrUsed: !!data.ocr_used });
+
+        await startLecture();
+      } catch (err) {
+        status.textContent = 'Upload failed: ' + err;
+        console.error('[Upload] Exception', err);
+      }
+    }
+
+    async function loadPreviousSession() {
+      const status = document.getElementById('uploadStatus');
+      const output = document.getElementById('lectureOutput');
+
+      console.log('[Session] Loading previous session');
+      try {
+        const res = await fetch('/session/load');
+        const data = await res.json();
+        console.log('[Session] Load response', { status: res.status, data });
+
+        if (!res.ok || !data.has_session) {
+          status.textContent = 'No previous lecture session found. Upload a document to begin.';
+          return;
+        }
+
+        const currentTopic = data.current_topic || 'Current Topic';
+        const currentIndex = (data.current_index ?? 0) + 1;
+        const totalTopics = data.total_topics || 0;
+
+        status.textContent = `Previous session loaded. Continuing from topic ${currentIndex} of ${totalTopics}.`;
+        output.textContent = `[${currentTopic}]\n\n${data.lesson || ''}`;
+      } catch (err) {
+        console.error('[Session] Load failed', err);
+        status.textContent = 'Unable to load previous session. You can start a new upload.';
+      }
+    }
+
+    document.getElementById('uploadBtn').addEventListener('click', uploadFile);
+    document.getElementById('startLectureBtn').addEventListener('click', startLecture);
+    document.getElementById('nextTopicBtn').addEventListener('click', nextTopicLesson);
+    loadPreviousSession();
+  </script>
+</body>
+</html>

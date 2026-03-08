@@ -1,0 +1,1052 @@
+/* ── Google Fonts import for chalk-style font ── */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Layout: avatar left (45%) ▏ blackboard right (55%)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+#app-container {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 48px);
+  overflow: hidden;
+  background: #0a0a0a;
+  display: flex;
+}
+
+/* ── Avatar panel (left) ─────────────────────────────────────────────────── */
+
+#avatar-panel {
+  position: relative;
+  width: 45%;
+  height: 100%;
+  flex-shrink: 0;
+  background: #0a0a0a;
+}
+
+#avatar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#avatar canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* --- Loading / error overlays (scoped to avatar panel) --- */
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.9);
+  color: #fff;
+  font-size: 1.2rem;
+  z-index: 20;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.95);
+  color: #f87171;
+  font-size: 1.1rem;
+  z-index: 20;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* --- Model selector bar (bottom of avatar panel) --- */
+
+.model-bar {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.35rem;
+  z-index: 10;
+}
+
+.model-btn {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.2rem;
+  background: rgba(0, 0, 0, 0.4);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.model-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.model-btn.model-active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #555;
+  color: #fff;
+}
+
+/* --- Mood bar (very bottom of avatar panel) --- */
+
+.mood-bar {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.35rem;
+  z-index: 10;
+}
+
+.mood-btn {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.2rem;
+  background: rgba(0, 0, 0, 0.4);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+  text-transform: capitalize;
+}
+
+.mood-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.mood-btn.mood-active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #555;
+  color: #fff;
+}
+
+/* ── Blackboard panel (right) ─────────────────────────────────────────── */
+
+#blackboard-panel {
+  width: 55%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Wooden frame */
+.blackboard-frame {
+  flex: 1;
+  min-height: 0; /* allow proper flex shrinking for inner scroll */
+  display: flex;
+  flex-direction: column;
+  border: 12px solid #5c3a1e;
+  border-image: linear-gradient(145deg, #8b5e3c, #4a2c10, #6b4226, #3e200a) 1;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 3px #3e200a,
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    inset 0 0 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Chalk tray */
+.blackboard-frame::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 5%;
+  right: 5%;
+  height: 8px;
+  background: linear-gradient(to bottom, #6b4226, #4a2c10);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Green chalkboard surface */
+.blackboard-surface {
+  flex: 1;
+  min-height: 0; /* allow flex child to shrink for proper scrolling */
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(255,255,255,0.015) 0%, transparent 50%),
+    linear-gradient(135deg, #1a3a2a 0%, #0f2b1e 25%, #163326 50%, #0d2419 75%, #1a3a2a 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Chalk dust texture overlay */
+.blackboard-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04) 0px, transparent 1px),
+    radial-gradient(circle at 60% 70%, rgba(255,255,255,0.03) 0px, transparent 1px),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02) 0px, transparent 1px),
+    radial-gradient(circle at 40% 85%, rgba(255,255,255,0.035) 0px, transparent 1px);
+  background-size: 120px 100px, 80px 90px, 150px 120px, 100px 80px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Blackboard header ── */
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  /* Solid background — header is a flex sibling above scrollable content */
+  background:
+    linear-gradient(135deg, #1a3a2a 0%, #0f2b1e 50%, #163326 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.board-header h2 {
+  margin: 0;
+  font-family: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.04em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Blackboard content area ── */
+.board-content {
+  flex: 1;
+  min-height: 0; /* allow flex child to shrink so overflow-y works */
+  overflow-y: auto;
+  padding: 1.5rem 2rem;
+  scroll-padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.board-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.board-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.board-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+/* ── Empty state (upload prompt) ── */
+.board-empty {
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.board-empty-icon {
+  font-size: 3rem;
+  opacity: 0.4;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.1));
+}
+
+.board-empty p {
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.35);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
+  margin: 0;
+}
+
+.board-empty-sub {
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.2);
+  margin: 0;
+}
+
+.board-upload-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.5rem;
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.55);
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.board-upload-btn:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.06);
+}
+
+.board-upload-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── Uploading status ── */
+.board-uploading {
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.board-uploading-icon {
+  font-size: 2.5rem;
+  animation: chalk-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes chalk-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 0.9; transform: scale(1.05); }
+}
+
+.board-uploading p {
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+  margin: 0;
+}
+
+/* ── Chalk text on blackboard ── */
+.chalk-section {
+  margin-bottom: 0.5rem;
+}
+
+.chalk-topic {
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1.35rem;
+  color: rgba(255, 220, 120, 0.85);
+  text-shadow:
+    0 0 4px rgba(255, 220, 120, 0.3),
+    0 0 12px rgba(255, 220, 120, 0.1);
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255, 220, 120, 0.15);
+  padding-bottom: 0.4rem;
+  letter-spacing: 0.03em;
+}
+
+.chalk-text {
+  font-family: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.2),
+    0 0 8px rgba(255, 255, 255, 0.05);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ── Sentence-level highlight (synced with speech) ── */
+.chalk-sentence {
+  transition: color 0.3s ease, text-shadow 0.3s ease, background 0.3s ease;
+}
+
+.chalk-sentence.spoken-sentence {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.3),
+    0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+.chalk-sentence.active-sentence {
+  color: rgba(255, 255, 255, 1);
+  text-shadow:
+    0 0 8px rgba(255, 255, 200, 0.5),
+    0 0 20px rgba(255, 255, 200, 0.2);
+  background: rgba(255, 255, 200, 0.07);
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: 0 -4px;
+}
+
+.chalk-sentence.upcoming-sentence {
+  color: rgba(255, 255, 255, 0.30);
+}
+
+/* ── Word-level highlight (synced with speech) ── */
+.chalk-word {
+  transition: color 0.12s ease, text-shadow 0.12s ease, background 0.12s ease;
+  border-radius: 2px;
+}
+
+.chalk-word.spoken-word {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow:
+    0 0 3px rgba(255, 255, 255, 0.2),
+    0 0 8px rgba(255, 255, 255, 0.08);
+}
+
+.chalk-word.active-word {
+  color: #ffffc8;
+  text-shadow:
+    0 0 8px rgba(255, 255, 200, 0.7),
+    0 0 20px rgba(255, 255, 200, 0.35);
+  background: rgba(255, 255, 200, 0.15);
+  padding: 1px 3px;
+  margin: 0 -3px;
+  border-radius: 3px;
+}
+
+/* ── Chat bubbles (user questions) ── */
+.chalk-question {
+  align-self: flex-end;
+  max-width: 75%;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px 12px 2px 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chalk-question-label {
+  font-family: 'Caveat', cursive;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.15rem;
+}
+
+.chalk-question-text {
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1.05rem;
+  color: rgba(220, 220, 255, 0.8);
+  text-shadow: 0 0 4px rgba(220, 220, 255, 0.15);
+}
+
+/* ── System messages ── */
+.chalk-system {
+  align-self: center;
+  text-align: center;
+  padding: 0.4rem 1rem;
+  font-family: 'Caveat', cursive;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.35);
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.08);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ── Thinking/Speaking status ── */
+.chalk-status {
+  font-family: 'Caveat', cursive;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ── Skeleton loading (chalkboard themed) ── */
+.chalk-skeleton-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.chalk-skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.08) 75%);
+  background-size: 200% 100%;
+  animation: chalk-shimmer 1.4s ease-in-out infinite;
+}
+
+.chalk-sk-long   { width: 90%; }
+.chalk-sk-medium { width: 70%; }
+.chalk-sk-short  { width: 45%; }
+
+@keyframes chalk-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.thinking-dots {
+  display: inline-block;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.2; }
+}
+
+.speaking-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* ── Input row at bottom of blackboard ── */
+.board-input-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.board-input {
+  flex: 1;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.board-input:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.board-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+  font-family: 'Caveat', cursive;
+}
+
+/* ── Button styles ── */
+.board-send-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.board-send-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.board-send-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.board-attach-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.board-attach-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.board-attach-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* ── Header icon buttons ── */
+.header-icon-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.header-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.header-icon-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* ── Mic toggle button ── */
+.mic-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.mic-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+.mic-btn.mic-active {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+  animation: mic-glow 2s ease-in-out infinite;
+}
+
+@keyframes mic-glow {
+  0%, 100% { box-shadow: 0 0 6px rgba(255, 255, 255, 0.25); }
+  50%      { box-shadow: 0 0 12px rgba(255, 255, 255, 0.45); }
+}
+
+/* ── Last-heard indicator ── */
+.last-heard {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.35);
+  max-width: 140px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0.1rem 0.4rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+  animation: fade-in 0.3s ease;
+  font-family: 'Caveat', cursive;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Next / Stop buttons ── */
+.next-btn {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-family: 'Caveat', cursive;
+}
+
+.next-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.next-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.stop-btn {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 70, 70, 0.35);
+  border-radius: 1rem;
+  background: rgba(255, 50, 50, 0.12);
+  color: rgba(255, 120, 120, 0.8);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-family: 'Caveat', cursive;
+  animation: stop-pulse 1.5s ease-in-out infinite;
+}
+
+.stop-btn:hover {
+  background: rgba(255, 50, 50, 0.25);
+  border-color: rgba(255, 70, 70, 0.6);
+  color: #fff;
+}
+
+@keyframes stop-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 70, 70, 0.15); }
+  50%      { box-shadow: 0 0 10px rgba(255, 70, 70, 0.3); }
+}
+
+/* ── Mood tags ── */
+.mood-tag {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.6rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-family: 'Caveat', cursive;
+}
+
+.mood-happy    { background: rgba(255, 200, 0, 0.2);  color: rgba(255, 215, 0, 0.8);  }
+.mood-angry    { background: rgba(255, 60, 60, 0.2);  color: rgba(255, 107, 107, 0.8); }
+.mood-sad      { background: rgba(100, 140, 255, 0.2); color: rgba(126, 180, 255, 0.8); }
+.mood-fear     { background: rgba(180, 100, 255, 0.2); color: rgba(196, 160, 255, 0.8); }
+.mood-love     { background: rgba(255, 100, 150, 0.2); color: rgba(255, 126, 179, 0.8); }
+.mood-disgust  { background: rgba(100, 200, 100, 0.2); color: rgba(126, 207, 126, 0.8); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   History drawer — slides over the board-content area
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.history-drawer {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 35, 25, 0.97);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  animation: slide-in-right 0.25s ease;
+  border-radius: 4px;
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.history-header h3 {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}
+
+.history-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.history-close:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.history-loading,
+.history-empty {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.25);
+  padding: 2rem 1rem;
+  font-size: 0.85rem;
+  font-family: 'Caveat', cursive;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background 0.15s;
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.history-item-info {
+  flex: 1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.history-title {
+  font-family: 'Caveat', cursive;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-meta {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.history-date {
+  font-size: 0.64rem;
+  color: rgba(255, 255, 255, 0.15);
+}
+
+.history-delete {
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.2rem;
+  border-radius: 4px;
+  opacity: 0.3;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.history-delete:hover {
+  opacity: 0.8;
+  background: rgba(255, 60, 60, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Eye Detection — webcam PIP + distraction toast
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Small picture-in-picture webcam in the avatar panel corner */
+.eye-webcam-pip {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 140px;
+  height: 105px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid rgba(74, 222, 128, 0.6);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+  transition: border-color 0.3s;
+}
+
+.eye-webcam-pip.eye-distracted {
+  border-color: rgba(248, 113, 113, 0.8);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.3);
+}
+
+.eye-webcam-pip video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.eye-webcam-pip .eye-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 1.2rem;
+}
+
+/* Status overlay with dot + label */
+.eye-detection-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+.eye-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.eye-status-dot.eye-looking {
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
+}
+
+.eye-status-dot.eye-away {
+  background: #f87171;
+  box-shadow: 0 0 6px #f87171;
+  animation: pulse-red 1s infinite;
+}
+
+.eye-status-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.eye-label-ok {
+  color: #4ade80;
+}
+
+.eye-label-away {
+  color: #f87171;
+  animation: pulse-red 1s infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Eye toggle button active state */
+.header-icon-btn.eye-active {
+  background: rgba(74, 222, 128, 0.15);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.3);
+}
+
+/* Distraction toast notification */
+.distraction-toast {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #1e1e2e, #2d1b3d);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 16px rgba(248, 113, 113, 0.15);
+  z-index: 9999;
+  color: #fff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.9rem;
+  max-width: 420px;
+}
+
+.distraction-toast-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.distraction-toast-text {
+  flex: 1;
+  line-height: 1.3;
+}
+
+.distraction-toast-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.distraction-toast-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}

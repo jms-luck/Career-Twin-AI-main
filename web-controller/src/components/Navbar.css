@@ -1,0 +1,84 @@
+.ct-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 48px;
+  background: #0a0a0a;
+  border-bottom: 1px solid #1a1a1a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.ct-navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #e5e5e5;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.ct-logo {
+  color: #fff;
+}
+
+.ct-brand-name {
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.ct-navbar-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.ct-nav-link {
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #666;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.ct-nav-link:hover {
+  color: #ccc;
+  background: #111;
+}
+
+.ct-nav-link.active {
+  color: #fff;
+  background: #1a1a1a;
+}
+
+.ct-navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ct-user-name {
+  color: #888;
+  font-size: 0.82rem;
+}
+
+.ct-logout-btn {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: transparent;
+  color: #888;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ct-logout-btn:hover {
+  background: #1a1a1a;
+  border-color: #444;
+  color: #fff;
+}

@@ -1,0 +1,260 @@
+/* InterviewReport — B&W dark theme */
+
+.ir-page {
+  min-height: 100vh;
+  background: #0a0a0a;
+}
+
+.ir-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.ir-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #e5e5e5;
+}
+
+.ir-loading {
+  color: #666;
+  text-align: center;
+  padding: 3rem 0;
+}
+
+/* ── Score grid ───────────────────────────────────────────────────────────── */
+.ir-scores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ir-score-card {
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  background: #111;
+  padding: 0.85rem;
+  text-align: center;
+}
+
+.ir-score-label {
+  display: block;
+  color: #555;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ir-score-value {
+  display: block;
+  margin-top: 0.3rem;
+  color: #e5e5e5;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.ir-score-sm {
+  font-size: 0.8rem;
+}
+
+/* ── Summary strip ────────────────────────────────────────────────────────── */
+.ir-summary-strip {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  background: #111;
+  color: #777;
+  font-size: 0.78rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+.ir-card {
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  background: #111;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ir-card-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ccc;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Grid layouts ─────────────────────────────────────────────────────────── */
+.ir-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ir-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Tags ─────────────────────────────────────────────────────────────────── */
+.ir-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ir-tag {
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.ir-tag-match {
+  background: #1a1a1a;
+  color: #ccc;
+  border: 1px solid #333;
+}
+
+.ir-tag-miss {
+  background: #1a0a0a;
+  color: #999;
+  border: 1px solid #2a1515;
+}
+
+.ir-empty {
+  color: #444;
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+/* ── List ─────────────────────────────────────────────────────────────────── */
+.ir-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #bbb;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+/* ── Psychometric traits ──────────────────────────────────────────────────── */
+.ir-trait-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.ir-trait {
+  text-align: center;
+}
+
+.ir-trait-label {
+  display: block;
+  color: #666;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.ir-trait-value {
+  display: block;
+  margin-top: 0.2rem;
+  color: #e5e5e5;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* ── Q&A blocks ───────────────────────────────────────────────────────────── */
+.ir-qa-block {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.ir-qa-block:last-child {
+  border-bottom: none;
+}
+
+.ir-qa-q, .ir-qa-a {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #bbb;
+}
+
+.ir-qa-q strong, .ir-qa-a strong {
+  color: #ddd;
+}
+
+.ir-qa-scores {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.3rem;
+  color: #666;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.ir-qa-detail {
+  margin-top: 0.3rem;
+  color: #777;
+  font-size: 0.72rem;
+}
+
+.ir-qa-detail-label {
+  font-weight: 600;
+  color: #888;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.ir-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  justify-content: center;
+}
+
+.ir-btn {
+  padding: 0.55rem 1.25rem;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ir-btn:hover {
+  background: #e5e5e5;
+}
+
+.ir-btn-ghost {
+  background: transparent;
+  color: #ccc;
+  border-color: #333;
+}
+
+.ir-btn-ghost:hover {
+  background: #1a1a1a;
+  border-color: #444;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .ir-scores-grid { grid-template-columns: repeat(2, 1fr); }
+  .ir-two-col { grid-template-columns: 1fr; }
+  .ir-three-col { grid-template-columns: 1fr; }
+  .ir-trait-grid { grid-template-columns: 1fr; }
+}

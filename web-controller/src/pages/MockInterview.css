@@ -1,0 +1,534 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MockInterview — Professional B&W dark theme
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.mi-page {
+  min-height: 100vh;
+  background: #0a0a0a;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.mi-main {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 2.5rem;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ── Avatar Panel ────────────────────────────────────────────────────────── */
+.mi-avatar-panel {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+
+.mi-avatar-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  background: #111;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.mi-avatar-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  color: #555;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.mi-spinner {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #1a1a1a;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: mi-spin 0.8s linear infinite;
+}
+@keyframes mi-spin {
+  to { transform: rotate(360deg); }
+}
+
+.mi-avatar-label {
+  margin-top: 0.85rem;
+  text-align: center;
+  color: #444;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ── Right Panel ─────────────────────────────────────────────────────────── */
+.mi-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.mi-panel-loading {
+  align-items: center;
+  justify-content: center;
+}
+
+.mi-panel-spinner-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: #555;
+  font-size: 0.85rem;
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+.mi-card {
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  background: #111;
+  padding: 2rem;
+  margin-bottom: 0;
+  flex: 1 0 auto;
+  overflow: hidden;
+}
+
+.mi-card-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e5e5e5;
+  letter-spacing: -0.01em;
+}
+
+.mi-card-subtitle {
+  margin: 0 0 2rem;
+  color: #555;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* ── Form group ───────────────────────────────────────────────────────────── */
+.mi-form-group {
+  margin-bottom: 1.75rem;
+}
+
+.mi-form-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.mi-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.mi-divider {
+  height: 1px;
+  background: #1a1a1a;
+  margin: 2rem 0;
+  border: none;
+}
+
+/* ── Form elements ────────────────────────────────────────────────────────── */
+.mi-label {
+  display: block;
+  margin: 0 0 0.5rem;
+  color: #777;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mi-file-input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #1e1e1e;
+  border-radius: 8px;
+  background: #0c0c0c;
+  color: #bbb;
+  font-size: 0.85rem;
+  transition: border-color 0.2s;
+}
+
+.mi-file-input:hover {
+  border-color: #333;
+}
+
+.mi-textarea,
+.mi-select {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #1e1e1e;
+  border-radius: 8px;
+  background: #0c0c0c;
+  color: #ccc;
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+
+.mi-textarea:hover,
+.mi-select:hover {
+  border-color: #333;
+}
+
+.mi-textarea:focus,
+.mi-select:focus {
+  outline: none;
+  border-color: #555;
+}
+
+.mi-textarea::placeholder {
+  color: #3a3a3a;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.mi-btn {
+  padding: 0.65rem 1.25rem;
+  border: 1px solid #222;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.mi-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mi-btn-primary {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+.mi-btn-primary:hover:not(:disabled) {
+  background: #e5e5e5;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
+}
+
+.mi-btn-secondary {
+  background: transparent;
+  color: #aaa;
+  border-color: #2a2a2a;
+}
+.mi-btn-secondary:hover:not(:disabled) {
+  background: #161616;
+  border-color: #3a3a3a;
+  color: #ddd;
+}
+
+.mi-btn-danger {
+  background: #1c0808;
+  color: #f87171;
+  border-color: #4a1515;
+}
+.mi-btn-danger:hover:not(:disabled) {
+  background: #2a0e0e;
+  border-color: #7f1d1d;
+}
+
+.mi-btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.72rem;
+}
+
+.mi-btn-start {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Stats Bar ────────────────────────────────────────────────────────────── */
+.mi-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.mi-stat {
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  background: #111;
+  padding: 1.1rem 1rem;
+  text-align: center;
+}
+
+.mi-stat-label {
+  display: block;
+  color: #4a4a4a;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.mi-stat-value {
+  display: block;
+  margin-top: 0.4rem;
+  color: #e5e5e5;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ── Stage Bar ────────────────────────────────────────────────────────────── */
+.mi-stage-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid #1a1a1a;
+  border-radius: 10px;
+  background: #111;
+  margin-bottom: 0.5rem;
+}
+
+.mi-stage-label {
+  color: #e5e5e5;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.mi-stage-progress {
+  color: #4a4a4a;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ── Section headers ──────────────────────────────────────────────────────── */
+.mi-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #1a1a1a;
+  color: #777;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mi-speaking-dot,
+.mi-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: auto;
+  animation: mi-pulse 1s ease-in-out infinite;
+}
+
+.mi-speaking-dot {
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+.mi-rec-dot {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
+}
+
+@keyframes mi-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── Question text ────────────────────────────────────────────────────────── */
+.mi-question-text {
+  margin: 0 0 1.25rem;
+  color: #ddd;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+/* ── Synthesizing badge ───────────────────────────────────────────────────── */
+.mi-synth-badge {
+  margin-left: auto;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #facc15;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  animation: mi-pulse 1.2s ease-in-out infinite;
+}
+
+/* ── Skeleton loading lines ───────────────────────────────────────────────── */
+.mi-skeleton-wrap {
+  margin: 0.75rem 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mi-skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #1a1a1a 25%, #252525 50%, #1a1a1a 75%);
+  background-size: 200% 100%;
+  animation: mi-shimmer 1.5s ease-in-out infinite;
+}
+
+.mi-sk-long { width: 90%; }
+.mi-sk-medium { width: 70%; }
+.mi-sk-short { width: 45%; }
+
+@keyframes mi-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Answer box ───────────────────────────────────────────────────────────── */
+.mi-answer-box {
+  display: block;
+  width: 100%;
+  min-height: 3.2em;
+  max-height: 6em;
+  padding: 0.85rem 1rem;
+  border: 1px solid #1e1e1e;
+  border-radius: 8px;
+  background: #0c0c0c;
+  color: #ccc;
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  line-height: 1.65;
+  transition: border-color 0.2s;
+  overflow-y: auto;
+}
+
+.mi-answer-box:hover {
+  border-color: #333;
+}
+
+.mi-answer-box:focus {
+  border-color: #555;
+}
+
+.mi-answer-box[readonly] {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.mi-answer-box::placeholder {
+  color: #3a3a3a;
+}
+
+.mi-answer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+/* ── Flow indicator ───────────────────────────────────────────────────────── */
+.mi-flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  background: #0e0e0e;
+  margin-bottom: 0;
+}
+
+.mi-flow-step {
+  text-align: center;
+  padding: 0.55rem 0.5rem;
+  border: 1px solid #161616;
+  border-radius: 8px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #333;
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: all 0.2s;
+}
+
+.mi-flow-step.active {
+  color: #fff;
+  border-color: #333;
+  background: #1a1a1a;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.04);
+}
+
+.mi-flow-step.done {
+  color: #555;
+  border-color: #1e1e1e;
+  background: #131313;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .mi-main {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .mi-avatar-panel {
+    position: static;
+  }
+
+  .mi-avatar-wrap {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .mi-stats-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .mi-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mi-answer-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .mi-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mi-card {
+    padding: 1.25rem;
+  }
+}
